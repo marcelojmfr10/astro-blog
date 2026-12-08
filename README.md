@@ -1,43 +1,42 @@
-# Astro Starter Kit: Minimal
+# AstroBlog
 
-```sh
-bun create astro@latest -- --template minimal
+Blog estático con Astro, Content Collections y MDX.
+
+## Stack
+
+- Bun
+- TypeScript
+- Astro 7.1.1
+- Tailwind CSS 4.3.3
+
+## Arquitectura
+
+- Ruteo por archivos; `posts/[slug]` genera páginas estáticas desde la colección.
+- `pages/posts-old` muestra el enfoque antiguo basado en filesystem.
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/pages/` | index, posts/[slug], images, blog-file-system |
+| `src/data/blog/` | Posts MDX de la colección |
+| `src/content.config.ts` | Esquema de la colección |
+| `src/layouts/` | MainLayout, BlogLayout |
+| `src/components/` | BlogPost, TypedBlog |
+| `src/config/ · src/utils/` | Datos del sitio y formateadores |
+
+## Puesta en marcha
+
+```bash
+bun install
+bun run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Scripts
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Comando | Ejecuta |
+|---|---|
+| `bun run dev` | `astro dev` |
+| `bun run build` | `astro build` |
+| `bun run preview` | `astro preview` |
+| `bun run astro` | `astro` |
